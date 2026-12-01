@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mikasa — Your Companion</title>
+<link rel="icon" href="assets/mikasa.webp"/>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Crimson+Pro:ital,wght@0,300;0,400;1,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="src/css/styles.css"/>
+</head>
+<body>
+<div class="particles" id="particles"></div>
+<svg class="wings-watermark" width="160" height="100" viewBox="0 0 160 100">
+  <g fill="#3b82f6">
+    <path d="M80,90 C48,58 6,48 2,64 C24,70 54,76 80,90Z"/>
+    <path d="M80,90 C58,40 22,12 10,30 C32,46 58,64 80,90Z"/>
+    <path d="M80,90 C64,32 40,4 26,15 C46,36 64,58 80,90Z"/>
+    <path d="M80,90 C112,58 154,48 158,64 C136,70 106,76 80,90Z"/>
+    <path d="M80,90 C102,40 138,12 150,30 C128,46 102,64 80,90Z"/>
+    <path d="M80,90 C96,32 120,4 134,15 C114,36 96,58 80,90Z"/>
+    <rect x="77.5" y="50" width="5" height="40" rx="2.5"/>
+  </g>
+</svg>
+
+<div class="app">
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+<!-- SIDEBAR -->
+<aside class="sidebar">
+  <div class="avatar-section">
+    <div class="avatar-wrap">
+      <div class="mood-ring neutral" id="moodRing"></div>
+      <div class="avatar-ring"></div>
+      <img class="avatar-img" src="assets/mikasa.webp" alt="Mikasa" id="avatarImg"/>
+    </div>
+    <div class="companion-title" id="companionTitle" title="Click to rename">MIKASA</div>
+    <div class="status-badge"><div class="status-dot"></div><span id="statusText">Casual &middot; Listening</span></div>
+    <svg class="wings-mini" width="50" height="16" viewBox="0 0 50 16">
+      <g fill="rgba(125,211,252,.6)">
+        <path d="M25,14 C16,8 2,9 1,12 C8,12 16,13 25,14Z"/>
+        <path d="M25,14 C20,5 9,2 5,7 C11,10 18,12 25,14Z"/>
+        <path d="M25,14 C34,8 48,9 49,12 C42,12 34,13 25,14Z"/>
+        <path d="M25,14 C30,5 41,2 45,7 C39,10 32,12 25,14Z"/>
+        <rect x="23.5" y="7" width="3" height="7" rx="1.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <!-- MODE -->
+  <div class="side-section">
+    <div class="sec-header" data-target="modeBody">
+      <span class="sec-label">Mode</span>
+      <span class="sec-chevron" id="chv-modeBody">&#9660;</span>
+    </div>
+    <div class="sec-body" id="modeBody">
+      <div class="modes">
+        <button class="mode-btn active" data-mode="casual">&#127800; Casual</button>
+        <button class="mode-btn" data-mode="deep">&#127761; Deep Talk</button>
+        <button class="mode-btn" data-mode="focus">&#9876;&#65039; Focus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK MESSAGES -->
+  <div class="side-section">
+    <div class="sec-header" data-target="quickBody">
+      <span class="sec-label">Quick Messages</span>
+      <span class="sec-chevron" id="chv-quickBody">&#9660;</span>
+    </div>
+    <div class="sec-body" id="quickBody">
+      <button class="shortcut-btn" data-quick="I feel lonely today.">&#128533; I feel lonely today</button>
+      <button class="shortcut-btn" data-quick="I had a great day!">&#127881; I had a great day!</button>
+      <button class="shortcut-btn" data-quick="Help me focus on studying.">&#127919; Help me focus</button>
+      <button class="shortcut-btn" data-quick="I'm feeling really stressed.">&#128565; I feel stressed</button>
+    </div>
+  </div>
+
+  <!-- MOOD LOG -->
+  <div class="side-section">
+    <div class="sec-header" data-target="moodBody">
+      <span class="sec-label">Mood Log</span>
+      <span class="sec-chevron" id="chv-moodBody">&#9660;</span>
+    </div>
+    <div class="sec-body" id="moodBody">
+      <div class="mood-list" id="moodHistory"><div style="font-size:12px;color:var(--muted);font-style:italic">No entries yet.</div></div>
+    </div>
+  </div>
+
+  <!-- CHAT HISTORY -->
+  <div class="side-section">
+    <div class="sec-header" data-target="histBody">
+      <span class="sec-label">&#128196; History</span>
+      <span class="sec-chevron" id="chv-histBody">&#9660;</span>
+    </div>
+    <div class="sec-body" id="histBody">
+      <div class="history-list" id="historyList"><div style="font-size:12px;color:var(--muted);font-style:italic">No saved chats yet.</div></div>
+      <button class="ctrl-btn" id="saveHistBtn" style="margin-top:8px;width:100%">&#128190; Save current chat</button>
+    </div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div class="side-section">
+    <div class="sec-header" data-target="ctrlBody">
+      <span class="sec-label">&#9881;&#65039; Settings</span>
+      <span class="sec-chevron" id="chv-ctrlBody">&#9660;</span>
+    </div>
+    <div class="sec-body" id="ctrlBody">
+      <div class="ctrl-row">
+        <button class="ctrl-btn" id="renameBtn">&#9999;&#65039; Rename</button>
+        <button class="ctrl-btn" id="clearBtn">&#128465; Clear</button>
+        <button class="ctrl-btn" id="ttsBtn">&#128266; Voice</button>
+      </div>
+      <button class="ctrl-btn" id="apiBtn" style="margin-top:8px;width:100%">&#128273; Set API Key</button>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<div class="main">
+  <header class="chat-header">
+    <div class="header-left">
+      <button class="menu-btn" id="menuBtn">&#9776;</button>
+      <img class="header-avatar" src="assets/mikasa.webp" alt="Mikasa"/>
+      <div>
+        <div class="header-name" id="headerName">MIKASA</div>
+        <div class="header-sub">Survey Corps &middot; Ackerman</div>
+      </div>
+    </div>
+    <div class="memory-pill" id="memoryNote">Memory: active</div>
+  </header>
+  <div class="quote-banner" id="quoteBanner">"The world is cruel, but also beautiful." &middot; Mikasa</div>
+  <div id="chat" class="chat" aria-live="polite">
+    <div class="typing-wrap" id="typingWrap">
+      <div class="typing-bubble"><div class="t-dot"></div><div class="t-dot"></div><div class="t-dot"></div></div>
+    </div>
+  </div>
+  <div class="mic-status" id="micStatus">&#127908; Listening... speak now</div>
+  <div class="composer">
+    <button class="mic-btn" id="micBtn" title="Hold to speak">&#127908;</button>
+    <input id="input" class="msg-input" placeholder="Talk to Mikasa... or tap the mic &#127908;"/>
+    <button class="send-btn" id="sendBtn">SEND</button>
+  </div>
+</div>
+</div>
+
+<script src="src/js/state.js"></script>
+<script src="src/js/sidebar.js"></script>
+<script src="src/js/voice.js"></script>
+<script src="src/js/settings.js"></script>
+<script src="src/js/mood.js"></script>
+<script src="src/js/history.js"></script>
+<script src="src/js/messages.js"></script>
+<script src="src/js/ai.js"></script>
+<script src="src/js/effects.js"></script>
+<script src="src/js/main.js"></script>
+</body>
+</html>
